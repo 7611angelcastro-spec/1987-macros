@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>1987 Macros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <div class="logo">19<span>87</span></div>
+      <div class="brand-text">MACROS</div>
+    </div>
+    <div class="win-controls">
+      <button id="btn-min" title="Minimizar"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button id="btn-close" class="close" title="Cerrar"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-item active" data-view="record">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" class="fill"/></svg>
+          <span>Grabar</span>
+        </button>
+        <button class="nav-item" data-view="macros">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+          <span>Mis macros</span>
+          <em class="badge" id="macro-count">0</em>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>Ajustes</span>
+        </button>
+      </nav>
+
+      <div class="status-card">
+        <div class="status-row"><span class="dot" id="status-dot"></span><span id="status-text">Listo</span></div>
+        <div class="keys">
+          <div><kbd id="hk-record">F8</kbd> Grabar</div>
+          <div><kbd id="hk-play">F9</kbd> Reproducir</div>
+          <div><kbd id="hk-stop">F10</kbd> Detener</div>
+        </div>
+      </div>
+      <div class="version">v1.0.0</div>
+    </aside>
+
+    <main>
+      <!-- ── GRABAR ─────────────────────────────────────────── -->
+      <section class="view active" id="view-record">
+        <div class="view-head">
+          <div>
+            <h1>Grabar macro</h1>
+            <p>Graba teclas y clics y guárdalos como una macro reutilizable.</p>
+          </div>
+        </div>
+
+        <div class="record-grid">
+          <div class="card recorder">
+            <div class="rec-ring" id="rec-ring">
+              <button class="rec-btn" id="rec-btn" title="Grabar / detener">
+                <span class="rec-core"></span>
+              </button>
+            </div>
+            <div class="rec-timer" id="rec-timer">00:00<small>.000</small></div>
+            <div class="rec-label" id="rec-label">Pulsa el botón o <kbd>F8</kbd> dentro del juego</div>
+            <div class="rec-stats">
+              <div><strong id="stat-events">0</strong><span>Eventos</span></div>
+              <div><strong id="stat-keys">0</strong><span>Teclas</span></div>
+              <div><strong id="stat-clicks">0</strong><span>Clics</span></div>
+            </div>
+          </div>
+
+          <div class="card timeline-card">
+            <div class="card-head">
+              <h2>Eventos</h2>
+              <button class="ghost small" id="btn-clear" disabled>Limpiar</button>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="empty" id="timeline-empty">
+                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h1M11 10h1M15 10h2M7 14h10"/></svg>
+                <span>Aún no hay eventos grabados</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card save-bar" id="save-bar">
+          <input id="macro-name" type="text" maxlength="40" placeholder="Nombre de la macro…" disabled />
+          <button class="ghost" id="btn-discard" disabled>Descartar</button>
+          <button class="primary" id="btn-save" disabled>
+            <svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg> Guardar macro
+          </button>
+        </div>
+      </section>
+
+      <!-- ── MIS MACROS ─────────────────────────────────────── -->
+      <section class="view" id="view-macros">
+        <div class="view-head">
+          <div>
+            <h1>Mis macros</h1>
+            <p>La macro marcada con ★ se reproduce con la tecla de reproducir.</p>
+          </div>
+          <button class="primary" id="btn-new">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Nueva
+          </button>
+        </div>
+        <div class="macro-grid" id="macro-grid"></div>
+      </section>
+
+      <!-- ── AJUSTES ────────────────────────────────────────── -->
+      <section class="view" id="view-settings">
+        <div class="view-head">
+          <div>
+            <h1>Ajustes</h1>
+            <p>Teclas rápidas globales y comportamiento.</p>
+          </div>
+        </div>
+        <div class="card settings">
+          <h2>Teclas rápidas</h2>
+          <div class="setting">
+            <div><strong>Grabar / parar grabación</strong><span>Funciona aunque estés dentro del juego</span></div>
+            <button class="keybtn" data-hk="recordKey">F8</button>
+          </div>
+          <div class="setting">
+            <div><strong>Reproducir macro ★</strong><span>Reproduce la macro marcada como principal</span></div>
+            <button class="keybtn" data-hk="playKey">F9</button>
+          </div>
+          <div class="setting">
+            <div><strong>Detener</strong><span>Para la grabación o la reproducción</span></div>
+            <button class="keybtn" data-hk="stopKey">F10</button>
+          </div>
+        </div>
+        <div class="card settings">
+          <h2>Comportamiento</h2>
+          <div class="setting">
+            <div><strong>Solo con Minecraft activo</strong><span>Las macros solo envían teclas si la ventana de Minecraft está en primer plano</span></div>
+            <label class="switch"><input type="checkbox" id="opt-mc" /><i></i></label>
+          </div>
+          <div class="setting">
+            <div><strong>Grabar ratón</strong><span>Incluye clics y la rueda del ratón en la grabación</span></div>
+            <label class="switch"><input type="checkbox" id="opt-mouse" /><i></i></label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

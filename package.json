@@ -1,0 +1,45 @@
+{
+  "name": "1987-macros",
+  "productName": "1987 Macros",
+  "version": "1.0.0",
+  "description": "1987 Macros - grabador de macros de teclado y raton",
+  "main": "src/main.js",
+  "author": "1987",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.n1987.macros",
+    "productName": "1987 Macros",
+    "artifactName": "1987-Macros-${version}.exe",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**",
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "npmRebuild": false,
+    "icon": "src/renderer/icon.png"
+  },
+  "dependencies": {
+    "@koromix/koffi-win32-x64": "^3.3.8",
+    "koffi": "^3.3.8",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
